@@ -72,7 +72,7 @@ def parse_hub(page: str) -> list[dict]:
         post = ld.get(slug, {})
         piece = {
             "slug": slug,
-            "url": ORIGIN + html.unescape(attrs.get("data-onsite", "")),
+            "url": html.unescape(attrs.get("data-linkedin", "")) or (ORIGIN + html.unescape(attrs.get("data-onsite", ""))),
             "title": html.unescape(post.get("headline") or attrs.get("data-title", "")),
             "teaser": html.unescape(post.get("description", "")),
             "format": attrs.get("data-format", "Article"),
